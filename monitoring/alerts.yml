@@ -1,0 +1,15 @@
+alerts:
+  - name: db_connection_pool_high
+    description: "DB接続数が閾値を超過"
+    condition: pg_active_connections > 400  # 80%に引き下げ（旧: 450/90%）
+    severity: warning
+    service: 配送基幹システム
+    notify: delivery-core-oncall
+
+  - name: db_connection_pool_critical
+    description: "DB接続数が危険水準"
+    condition: pg_active_connections > 475  # 95%
+    severity: critical
+    service: 配送基幹システム
+    notify: delivery-core-oncall
+    escalation: immediate
